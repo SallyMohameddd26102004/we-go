@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import 'login_page.dart';
+// شِيلي سطر LoginPage لو مش هتحتاجيه
+// import 'login_page.dart';
+import 'home_page.dart';            // ← ده المهم
+import '../constants/app_colors.dart';
 
 class SuccessPage extends StatelessWidget {
   const SuccessPage({super.key});
@@ -59,14 +62,15 @@ class SuccessPage extends StatelessWidget {
                     ),
                   ),
                   onPressed: () {
+                    // يفتح الهوم ويمسح كل الستاك
                     Navigator.pushAndRemoveUntil(
                       context,
-                      MaterialPageRoute(builder: (_) => const LoginPage()),
-                      (route) => false,
+                      MaterialPageRoute(builder: (_) => const HomePage()),
+                          (route) => false,
                     );
                   },
                   child: const Text(
-                    "Go To Login",
+                    "Go To Home",
                     style: TextStyle(
                       fontFamily: 'Poppins',
                       fontSize: 18,

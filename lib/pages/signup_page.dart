@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'login_page.dart';
 import '../services/auth_service.dart';
-import 'success_page.dart';
+import '../constants/app_colors.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -47,14 +47,33 @@ class _SignUpPageState extends State<SignUpPage> {
       );
 
       if (result.isSuccess) {
-        // Navigate to success page
+        // Show success message
         if (mounted) {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (context) => const SuccessPage(),
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Account created successfully! Please login with your credentials.',
+                style: TextStyle(
+                  fontFamily: 'Poppins',
+                  fontSize: 14,
+                ),
+              ),
+              backgroundColor: Colors.green,
+              duration: Duration(seconds: 3),
             ),
           );
+
+          // Navigate to login page after showing success message
+          Future.delayed(const Duration(milliseconds: 500), () {
+            if (mounted) {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const LoginPage(),
+                ),
+              );
+            }
+          });
         }
       } else {
         // Show error message
@@ -151,58 +170,23 @@ class _SignUpPageState extends State<SignUpPage> {
                   onPressed: _isLoading ? null : _signUp,
                   child: _isLoading
                       ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            color: Colors.white,
-                            strokeWidth: 2,
-                          ),
-                        )
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 2,
+                    ),
+                  )
                       : const Text(
-                          "Sign Up",
-                          style: TextStyle(
-                            fontFamily: 'Poppins',
-                            fontSize: 18,
-                            fontWeight: FontWeight.w500,
-                            color: Colors.white,
-                          ),
-                        ),
-                ),
-              ),
-
-              const SizedBox(height: 35),
-
-              // Divider
-              Row(
-                children: const [
-                  Expanded(child: Divider(thickness: 0.6)),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 8.0),
-                    child: Text(
-                      "Or Continue With",
-                      style: TextStyle(
-                        fontFamily: 'Poppins',
-                        fontSize: 13,
-                        color: Colors.grey,
-                      ),
+                    "Sign Up",
+                    style: TextStyle(
+                      fontFamily: 'Poppins',
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white,
                     ),
                   ),
-                  Expanded(child: Divider(thickness: 0.6)),
-                ],
-              ),
-
-              const SizedBox(height: 25),
-
-              // Social Icons
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _socialIcon("assets/images/google.png"),
-                  const SizedBox(width: 25),
-                  _socialIcon("assets/images/facebook.png"),
-                  const SizedBox(width: 25),
-                  _socialIcon("assets/images/apple.png"),
-                ],
+                ),
               ),
 
               const SizedBox(height: 40),
@@ -258,16 +242,16 @@ class _SignUpPageState extends State<SignUpPage> {
         prefixIcon: Icon(icon, color: Colors.grey),
         suffixIcon: isPassword
             ? IconButton(
-                icon: Icon(
-                  _isPasswordVisible ? Icons.visibility : Icons.visibility_off,
-                  color: Colors.grey,
-                ),
-                onPressed: () {
-                  setState(() {
-                    _isPasswordVisible = !_isPasswordVisible;
-                  });
-                },
-              )
+          icon: Icon(
+            _isPasswordVisible ? Icons.visibility : Icons.visibility_off,
+            color: Colors.grey,
+          ),
+          onPressed: () {
+            setState(() {
+              _isPasswordVisible = !_isPasswordVisible;
+            });
+          },
+        )
             : null,
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -281,26 +265,4 @@ class _SignUpPageState extends State<SignUpPage> {
     );
   }
 
-  Widget _socialIcon(String path) {
-    return Container(
-      width: 56,
-      height: 56,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: Colors.grey.shade300, width: 1),
-        shape: BoxShape.circle,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.15),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          )
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: Image.asset(path, fit: BoxFit.contain),
-      ),
-    );
-  }
 }

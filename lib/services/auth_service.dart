@@ -33,7 +33,7 @@ class AuthService {
 
       if (!UserModel.isValid(validations)) {
         return AuthResult.failure(
-          'Validation failed: ${validations.values.where((e) => e != null).join(', ')}'
+            'Validation failed: ${validations.values.where((e) => e != null).join(', ')}'
         );
       }
 
@@ -83,7 +83,7 @@ class AuthService {
 
       if (emailError != null || passwordError != null) {
         return AuthResult.failure(
-          'Validation failed: ${emailError ?? passwordError}'
+            'Validation failed: ${emailError ?? passwordError}'
         );
       }
 
@@ -91,13 +91,13 @@ class AuthService {
       final customPasswordDoc = await _firestore.collection('user_passwords').doc(email.trim()).get();
       print('🔍 DEBUG: Checking custom password for ${email.trim()}');
       print('🔍 DEBUG: Custom password doc exists: ${customPasswordDoc.exists}');
-      
+
       if (customPasswordDoc.exists) {
         final data = customPasswordDoc.data()!;
         final storedPassword = data['password'] as String;
         print('🔍 DEBUG: Stored password: $storedPassword');
         print('🔍 DEBUG: Entered password: $password');
-        
+
         if (password == storedPassword) {
           // Password matches! Just return success - don't try Firebase Auth
           print('🔍 DEBUG: Custom password matches, login successful');
@@ -124,7 +124,7 @@ class AuthService {
 
       // Get user data from Firestore
       final DocumentSnapshot doc = await _firestore.collection('users').doc(user.uid).get();
-      
+
       if (!doc.exists) {
         return AuthResult.failure('User profile not found');
       }
@@ -151,6 +151,17 @@ class AuthService {
         return AuthResult.failure('Validation failed: $emailError');
       }
 
+      // Check if user exists in Firestore
+      final userQuery = await _firestore
+          .collection('users')
+          .where('email', isEqualTo: email.trim())
+          .limit(1)
+          .get();
+
+      if (userQuery.docs.isEmpty) {
+        return AuthResult.failure('No account found with this email address');
+      }
+
       // Generate 6-digit verification code
       final verificationCode = _generateVerificationCode();
       final expiresAt = DateTime.now().add(Duration(minutes: 10)); // Code expires in 10 minutes
@@ -166,7 +177,7 @@ class AuthService {
 
       // Print verification code to console for testing
       print('🔐 VERIFICATION CODE FOR ${email.trim()}: $verificationCode');
-      
+
       return AuthResult.success(null, message: 'Verification code sent to your email');
     } on FirebaseAuthException catch (e) {
       return AuthResult.failure(_getAuthErrorMessage(e));
@@ -184,18 +195,18 @@ class AuthService {
     try {
       final emailError = UserModel.validateEmail(email);
       final passwordError = UserModel.validatePassword(newPassword);
-      
+
       if (emailError != null) {
         return AuthResult.failure('Validation failed: $emailError');
       }
-      
+
       if (passwordError != null) {
         return AuthResult.failure('Validation failed: $passwordError');
       }
 
       // Get verification code from Firestore
       final doc = await _firestore.collection('password_reset_codes').doc(email.trim()).get();
-      
+
       if (!doc.exists) {
         return AuthResult.failure('No verification code found for this email');
       }
@@ -249,7 +260,7 @@ class AuthService {
     try {
       // Get the pending password reset
       final doc = await _firestore.collection('pending_password_resets').doc(email.trim()).get();
-      
+
       if (!doc.exists) {
         return AuthResult.failure('No pending password reset found for this email');
       }

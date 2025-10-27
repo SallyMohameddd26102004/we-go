@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'new_password_page.dart';
-import 'login_page.dart';
 import '../services/auth_service.dart';
+import '../constants/app_colors.dart';
 
 class VerifyCodePage extends StatefulWidget {
   final String email;
@@ -13,21 +13,43 @@ class VerifyCodePage extends StatefulWidget {
 }
 
 class _VerifyCodePageState extends State<VerifyCodePage> {
-  final _codeController = TextEditingController();
+  final List<TextEditingController> _controllers = List.generate(6, (index) => TextEditingController());
+  final List<FocusNode> _focusNodes = List.generate(6, (index) => FocusNode());
   final _authService = AuthService();
   bool _isLoading = false;
 
   @override
   void dispose() {
-    _codeController.dispose();
+    for (var controller in _controllers) {
+      controller.dispose();
+    }
+    for (var focusNode in _focusNodes) {
+      focusNode.dispose();
+    }
     super.dispose();
+  }
+
+  String get _enteredCode {
+    return _controllers.map((controller) => controller.text).join();
+  }
+
+  void _onDigitChanged(int index, String value) {
+    if (value.length == 1) {
+      // Move to next field
+      if (index < 5) {
+        _focusNodes[index + 1].requestFocus();
+      }
+    } else if (value.isEmpty && index > 0) {
+      // Move to previous field on backspace
+      _focusNodes[index - 1].requestFocus();
+    }
   }
 
   Future<void> _verifyCode() async {
     if (_isLoading) return;
 
     // Basic validation
-    if (_codeController.text.trim().length != 6) {
+    if (_enteredCode.length != 6) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please enter a 6-digit verification code'),
@@ -45,7 +67,7 @@ class _VerifyCodePageState extends State<VerifyCodePage> {
       // Real validation against Firestore
       final result = await _authService.verifyCodeAndResetPassword(
         email: widget.email,
-        code: _codeController.text.trim(),
+        code: _enteredCode,
         newPassword: 'temp_password', // Will be set properly in NewPasswordPage
       );
 
@@ -57,11 +79,11 @@ class _VerifyCodePageState extends State<VerifyCodePage> {
               backgroundColor: Colors.green,
             ),
           );
-          
+
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => NewPasswordPage(email: widget.email, code: _codeController.text.trim()),
+              builder: (context) => NewPasswordPage(email: widget.email, code: _enteredCode),
             ),
           );
         }
@@ -120,7 +142,7 @@ class _VerifyCodePageState extends State<VerifyCodePage> {
               const SizedBox(height: 10),
               Center(
                 child: Text(
-                  "Enter the 6-digit code sent to ${widget.email}",
+                  "Enter the code we sent to",
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Poppins',
@@ -129,35 +151,99 @@ class _VerifyCodePageState extends State<VerifyCodePage> {
                   ),
                 ),
               ),
-              const SizedBox(height: 45),
-
-              TextField(
-                controller: _codeController,
-                keyboardType: TextInputType.number,
-                maxLength: 6,
-                decoration: InputDecoration(
-                  labelText: "Verification Code",
-                  hintText: "Enter 6-digit code",
-                  hintStyle: const TextStyle(
+              const SizedBox(height: 8),
+              Center(
+                child: Text(
+                  widget.email,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
                     fontFamily: 'Poppins',
-                    color: kHintColor,
-                  ),
-                  labelStyle: const TextStyle(
-                    fontFamily: 'Poppins',
-                    color: kHintColor,
-                  ),
-                  prefixIcon: const Icon(Icons.security_outlined, color: Colors.grey),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Color(0xFFE0E0E0), width: 1),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: kPrimaryColor, width: 1.3),
+                    fontSize: 14,
+                    color: kPrimaryColor,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
-              const SizedBox(height: 50),
+              const SizedBox(height: 45),
+
+              // 6 individual input boxes
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: List.generate(6, (index) {
+                  return SizedBox(
+                    width: 45,
+                    height: 55,
+                    child: TextField(
+                      controller: _controllers[index],
+                      focusNode: _focusNodes[index],
+                      keyboardType: TextInputType.number,
+                      textAlign: TextAlign.center,
+                      maxLength: 1,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: 'Poppins',
+                      ),
+                      decoration: InputDecoration(
+                        counterText: '',
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(color: Color(0xFFE0E0E0), width: 1),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(color: kPrimaryColor, width: 1.3),
+                        ),
+                        filled: true,
+                        fillColor: Colors.white,
+                      ),
+                      onChanged: (value) => _onDigitChanged(index, value),
+                    ),
+                  );
+                }),
+              ),
+              const SizedBox(height: 30),
+
+              // Resend code option
+              Center(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "I did not receive the code. ",
+                      style: TextStyle(
+                        fontFamily: 'Poppins',
+                        fontSize: 14,
+                        color: Colors.grey[600],
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: () async {
+                        // Resend verification code
+                        final result = await _authService.sendPasswordResetCode(widget.email);
+                        if (mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(result.message ?? 'Code resent successfully'),
+                              backgroundColor: result.isSuccess ? Colors.green : Colors.red,
+                            ),
+                          );
+                        }
+                      },
+                      child: const Text(
+                        "Please resend",
+                        style: TextStyle(
+                          fontFamily: 'Poppins',
+                          fontSize: 14,
+                          color: kPrimaryColor,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
 
               SizedBox(
                 width: double.infinity,
@@ -172,22 +258,22 @@ class _VerifyCodePageState extends State<VerifyCodePage> {
                   onPressed: _isLoading ? null : _verifyCode,
                   child: _isLoading
                       ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            color: Colors.white,
-                            strokeWidth: 2,
-                          ),
-                        )
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 2,
+                    ),
+                  )
                       : const Text(
-                          "Verify Code",
-                          style: TextStyle(
-                            fontFamily: 'Poppins',
-                            fontSize: 18,
-                            fontWeight: FontWeight.w500,
-                            color: Colors.white,
-                          ),
-                        ),
+                    "Verify Code",
+                    style: TextStyle(
+                      fontFamily: 'Poppins',
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white,
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(height: 40),

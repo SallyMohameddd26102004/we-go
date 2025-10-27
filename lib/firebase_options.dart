@@ -53,11 +53,11 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBXUZ8O5wLC0vfsNKWSAzzuLEZwnoYbcuQ',
-    appId: '1:981557422293:android:b1b9054cc736334e9f1a5c',
-    messagingSenderId: '981557422293',
-    projectId: 'wegoshuttle-bcb3b',
-    storageBucket: 'wegoshuttle-bcb3b.firebasestorage.app',
+    apiKey: 'AIzaSyAG09PL99ZdZTz2GpyAnFdvtaPDPIe1XNQ',
+    appId: '1:1021674177801:android:3a6617e1007e7e8b1effd8',
+    messagingSenderId: '1021674177801',
+    projectId: 'salsola-2610',
+    storageBucket: 'salsola-2610.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(

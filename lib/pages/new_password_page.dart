@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'login_page.dart';
-import 'success_page.dart';
 import '../services/auth_service.dart';
+import '../constants/app_colors.dart';
 
 class NewPasswordPage extends StatefulWidget {
   final String email;
   final String code;
-  
+
   const NewPasswordPage({super.key, required this.email, required this.code});
 
   @override
@@ -78,11 +78,11 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
               backgroundColor: Colors.green,
             ),
           );
-          
+
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(
-              builder: (context) => const SuccessPage(),
+              builder: (context) => const LoginPage(),
             ),
           );
         }
@@ -159,16 +159,16 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                   labelText: "New Password",
                   hintText: "Enter your new password...",
                   prefixIcon:
-                      const Icon(Icons.lock_outline, color: Colors.grey),
+                  const Icon(Icons.lock_outline, color: Colors.grey),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide:
-                        const BorderSide(color: Color(0xFFE0E0E0), width: 1),
+                    const BorderSide(color: Color(0xFFE0E0E0), width: 1),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide:
-                        const BorderSide(color: kPrimaryColor, width: 1.3),
+                    const BorderSide(color: kPrimaryColor, width: 1.3),
                   ),
                 ),
               ),
@@ -181,16 +181,16 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                   labelText: "Confirm Password",
                   hintText: "Enter your password...",
                   prefixIcon:
-                      const Icon(Icons.lock_outline, color: Colors.grey),
+                  const Icon(Icons.lock_outline, color: Colors.grey),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide:
-                        const BorderSide(color: Color(0xFFE0E0E0), width: 1),
+                    const BorderSide(color: Color(0xFFE0E0E0), width: 1),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide:
-                        const BorderSide(color: kPrimaryColor, width: 1.3),
+                    const BorderSide(color: kPrimaryColor, width: 1.3),
                   ),
                 ),
               ),
@@ -209,22 +209,22 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                   onPressed: _isLoading ? null : _createNewPassword,
                   child: _isLoading
                       ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            color: Colors.white,
-                            strokeWidth: 2,
-                          ),
-                        )
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 2,
+                    ),
+                  )
                       : const Text(
-                          "Create Password",
-                          style: TextStyle(
-                            fontFamily: 'Poppins',
-                            fontSize: 18,
-                            fontWeight: FontWeight.w500,
-                            color: Colors.white,
-                          ),
-                        ),
+                    "Create Password",
+                    style: TextStyle(
+                      fontFamily: 'Poppins',
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white,
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(height: 40),
@@ -239,7 +239,7 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border:
-                          Border.all(color: const Color(0xFFE0E0E0), width: 1),
+                      Border.all(color: const Color(0xFFE0E0E0), width: 1),
                     ),
                     child: const Icon(
                       Icons.arrow_back_rounded,

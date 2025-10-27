@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'login_page.dart';
 import 'verify_code_page.dart';
 import '../services/auth_service.dart';
+import '../constants/app_colors.dart';
 
 class ForgetPasswordPage extends StatefulWidget {
   const ForgetPasswordPage({super.key});
@@ -52,13 +52,13 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
               backgroundColor: Colors.green,
             ),
           );
-               // Navigate to code verification page
-               Navigator.push(
-                 context,
-                 MaterialPageRoute(
-                   builder: (context) => VerifyCodePage(email: _emailController.text),
-                 ),
-               );
+          // Navigate to code verification page
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => VerifyCodePage(email: _emailController.text),
+            ),
+          );
         }
       } else {
         if (mounted) {
@@ -78,7 +78,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
         } else if (e.toString().contains('firestore.googleapis.com')) {
           errorMessage = 'Network error. Please check your internet connection.';
         }
-        
+
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(errorMessage),
@@ -109,7 +109,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
             children: [
               const SizedBox(height: 60),
 
-              
+
               Center(
                 child: Text(
                   "Forget Password",
@@ -135,7 +135,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
               ),
               const SizedBox(height: 45),
 
-              
+
               TextField(
                 controller: _emailController,
                 decoration: InputDecoration(
@@ -150,22 +150,22 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
                     color: kHintColor,
                   ),
                   prefixIcon:
-                      const Icon(Icons.email_outlined, color: Colors.grey),
+                  const Icon(Icons.email_outlined, color: Colors.grey),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide:
-                        const BorderSide(color: Color(0xFFE0E0E0), width: 1),
+                    const BorderSide(color: Color(0xFFE0E0E0), width: 1),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide:
-                        const BorderSide(color: kPrimaryColor, width: 1.3),
+                    const BorderSide(color: kPrimaryColor, width: 1.3),
                   ),
                 ),
               ),
               const SizedBox(height: 50),
 
-              
+
               SizedBox(
                 width: double.infinity,
                 height: 55,
@@ -179,27 +179,27 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
                   onPressed: _isLoading ? null : _sendResetCode,
                   child: _isLoading
                       ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            color: Colors.white,
-                            strokeWidth: 2,
-                          ),
-                        )
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 2,
+                    ),
+                  )
                       : const Text(
-                          "Continue",
-                          style: TextStyle(
-                            fontFamily: 'Poppins',
-                            fontSize: 18,
-                            fontWeight: FontWeight.w500,
-                            color: Colors.white,
-                          ),
-                        ),
+                    "Continue",
+                    style: TextStyle(
+                      fontFamily: 'Poppins',
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white,
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(height: 40),
 
-              
+
               Center(
                 child: InkWell(
                   borderRadius: BorderRadius.circular(50),
@@ -210,7 +210,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border:
-                          Border.all(color: const Color(0xFFE0E0E0), width: 1),
+                      Border.all(color: const Color(0xFFE0E0E0), width: 1),
                     ),
                     child: const Icon(
                       Icons.arrow_back_rounded,

@@ -3,12 +3,7 @@ import 'signup_page.dart';
 import 'forget_password_page.dart';
 import '../services/auth_service.dart';
 import 'success_page.dart';
-
-
-const Color kPrimaryColor = Color(0xFF007BFF);
-const Color kTextColor = Color(0xFF000000);
-const Color kHintColor = Color(0xFF9E9E9E);
-const Color kBackgroundColor = Color(0xFFFFFFFF);
+import '../constants/app_colors.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -88,7 +83,7 @@ class _LoginPageState extends State<LoginPage> {
             children: [
               const SizedBox(height: 60),
 
-            
+
               Center(
                 child: Text(
                   "Sign In",
@@ -113,7 +108,7 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const SizedBox(height: 40),
 
-             
+
               TextField(
                 controller: _emailController,
                 decoration: InputDecoration(
@@ -136,7 +131,7 @@ class _LoginPageState extends State<LoginPage> {
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide:
-                        const BorderSide(color: kPrimaryColor, width: 1.3),
+                    const BorderSide(color: kPrimaryColor, width: 1.3),
                   ),
                 ),
               ),
@@ -178,7 +173,7 @@ class _LoginPageState extends State<LoginPage> {
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide:
-                        const BorderSide(color: kPrimaryColor, width: 1.3),
+                    const BorderSide(color: kPrimaryColor, width: 1.3),
                   ),
                 ),
               ),
@@ -200,84 +195,50 @@ class _LoginPageState extends State<LoginPage> {
                   onPressed: _isLoading ? null : _signIn,
                   child: _isLoading
                       ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            color: Colors.white,
-                            strokeWidth: 2,
-                          ),
-                        )
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 2,
+                    ),
+                  )
                       : const Text(
-                          "Sign In",
-                          style: TextStyle(
-                            fontFamily: 'Poppins',
-                            fontSize: 18,
-                            fontWeight: FontWeight.w500,
-                            color: Colors.white,
-                          ),
-                        ),
+                    "Sign In",
+                    style: TextStyle(
+                      fontFamily: 'Poppins',
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white,
+                    ),
+                  ),
                 ),
               ),
 
               Align(
-  alignment: Alignment.centerRight,
-  child: TextButton(
-    onPressed: () {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const ForgetPasswordPage(),
-        ),
-      );
-    },
-    child: const Text(
-      "Forget Password?",
-      style: TextStyle(
-        color: kPrimaryColor,
-        fontFamily: 'Poppins',
-        fontSize: 14,
-        fontWeight: FontWeight.w500,
-      ),
-    ),
-  ),
-),
-              const SizedBox(height: 35),
-
-              Row(
-                children: const [
-                  Expanded(child: Divider(thickness: 0.6)),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 8.0),
-                    child: Text(
-                      "Or Continue With",
-                      style: TextStyle(
-                        fontFamily: 'Poppins',
-                        fontSize: 13,
-                        color: Colors.grey,
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ForgetPasswordPage(),
                       ),
+                    );
+                  },
+                  child: const Text(
+                    "Forget Password?",
+                    style: TextStyle(
+                      color: kPrimaryColor,
+                      fontFamily: 'Poppins',
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
-                  Expanded(child: Divider(thickness: 0.6)),
-                ],
+                ),
               ),
-
-              const SizedBox(height: 25),
-
-          
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _socialIcon("assets/images/google.png"),
-                  const SizedBox(width: 25),
-                  _socialIcon("assets/images/facebook.png"),
-                  const SizedBox(width: 25),
-                  _socialIcon("assets/images/apple.png"),
-                ],
-              ),
-
               const SizedBox(height: 40),
 
-          
+
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -316,26 +277,4 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  Widget _socialIcon(String path) {
-    return Container(
-      width: 56,
-      height: 56,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: Colors.grey.shade300, width: 1),
-        shape: BoxShape.circle,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.15),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          )
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: Image.asset(path, fit: BoxFit.contain),
-      ),
-    );
-  }
 }

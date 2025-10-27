@@ -20,21 +20,21 @@ class _OnboardingPageState extends State<OnboardingPage> {
       "image": "assets/images/Frame 1.png",
     },
     {
-      "vector": "assets/images/Vector 1.svg",
+      "vector": "assets/images/Vector_1.svg",
       "image": "assets/images/bus.png",
       "title": "Let's Travel!",
       "description":
           "WeTravel makes exploring Dubai easier than ever. Book, enjoy & smooth travel experience every time.",
     },
     {
-      "vector": "assets/images/Vector 2.svg",
+      "vector": "assets/images/Vector_2.svg",
       "image": "assets/images/girl.png",
       "title": "Explore Dubai!",
       "description":
           "Your all-in-one bus app for fast booking and easy payments.",
     },
     {
-      "vector": "assets/images/Vector 3.svg",
+      "vector": "assets/images/Vector_3.svg",
       "image": "assets/images/mobile.png",
       "title": "Plan your trips!",
       "description":
